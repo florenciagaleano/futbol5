@@ -8,6 +8,7 @@ import { CLAVES, leerCancha, leerJugadores, leerPartido, type ArmadoGuardado } f
 import { textoEquipos } from '@/lib/compartir';
 import { compartirTexto } from '@/lib/compartirTexto';
 import { armarEquipos, EquiposError, type Armado, type Jugador } from '@/lib/equipos/equipos';
+import { alArmarEquipos } from '@/lib/anuncios';
 import { useGuardado } from '@/lib/useGuardado';
 
 /** Rearma la vista del armado guardado con los datos actuales de cada jugador. */
@@ -25,9 +26,8 @@ function reconstruir(g: ArmadoGuardado, porId: Map<string, Jugador>): Armado | n
 function Equipo({ titulo, color, jugadores, suma }: { titulo: string; color: string; jugadores: Jugador[]; suma: number }) {
   return (
     <Tarjeta className={`border-t-8 ${color}`}>
-      <h3 className="flex items-baseline justify-between font-bold">
-        {titulo} <span className="text-xs font-normal text-stone-500">nivel {suma}</span>
-      </h3>
+      <h3 className="whitespace-nowrap font-bold">{titulo}</h3>
+      <p className="text-xs text-stone-500">nivel {suma}</p>
       <ul className="mt-2 space-y-1">
         {jugadores.map((j) => (
           <li key={j.id}>
@@ -83,6 +83,8 @@ export function Partido() {
         ...p,
         armado: { a: r.a.map((j) => j.id), b: r.b.map((j) => j.id), afuera: r.afuera.map((j) => j.id), clave: r.clave },
       }));
+      // Anuncio grande: solo al armar (no al re-sortear), cada 3 veces y como mucho uno cada 10 minutos.
+      if (!otra) void alArmarEquipos();
     } catch (e) {
       setError(e instanceof EquiposError ? e.message : 'No se pudieron armar los equipos.');
     }
