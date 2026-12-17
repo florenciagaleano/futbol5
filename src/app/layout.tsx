@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { Nav } from '@/components/Nav';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -18,7 +19,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="es-AR">
       <body className="min-h-dvh antialiased">
         <div className="mx-auto flex min-h-dvh max-w-md flex-col px-4">
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 pb-4">{children}</main>
+          <Nav />
         </div>
       </body>
     </html>
