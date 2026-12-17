@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { Banner, OpcionesPrivacidad } from '@/components/Banner';
 import { Aviso, Boton, Pelotitas, Tarjeta, Titulo } from '@/components/ui';
 import { CLAVES, leerJugadores, MAX_JUGADORES, MAX_NOMBRE, normalizarNombre, nuevoId } from '@/lib/almacen';
 import { NIVELES, type Jugador, type Nivel } from '@/lib/equipos/equipos';
@@ -151,10 +152,14 @@ export function Jugadores() {
       {ordenados.length > 0 && (
         <p className="mt-2 text-center text-xs text-stone-500">{ordenados.length} jugadores · tocá uno para editarlo</p>
       )}
-      <p className="mt-6 text-center text-xs text-stone-500">
+      <div className="mt-6">
+        <Banner />
+      </div>
+      <p className="mt-4 flex flex-col items-center gap-2 text-center text-xs text-stone-500">
         <Link href="/privacidad/" className="underline">
           Política de privacidad
         </Link>
+        <OpcionesPrivacidad />
       </p>
     </>
   );

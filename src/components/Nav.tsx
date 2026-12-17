@@ -14,7 +14,8 @@ export function Nav() {
   const activo = (href: string) => (href === '/' ? path === '/' : path?.startsWith(href.slice(0, -1)));
   return (
     <nav
-      className="sticky bottom-0 z-10 -mx-4 mt-6 grid grid-cols-3 border-t border-stone-200 bg-white/95 backdrop-blur"
+      style={{ bottom: 'var(--alto-banner, 0px)' }}
+      className="sticky z-10 -mx-4 mt-6 grid grid-cols-3 border-t border-stone-200 bg-white/95 backdrop-blur"
       aria-label="Secciones"
     >
       {TABS.map((t) => (

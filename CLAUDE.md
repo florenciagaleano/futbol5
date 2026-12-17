@@ -11,7 +11,8 @@ App Android: Next.js estático (`output: 'export'`) + TypeScript + Tailwind + Vi
 ## Dónde está cada cosa
 - `src/lib/equipos/` — algoritmo para armar equipos parejos (puro, con tests).
 - `src/lib/cancha/` — reparto de la cancha en centavos enteros (adaptado de Garpa Amigo `src/lib/calc/`).
-- `src/lib/` — guardado local, textos para WhatsApp, anuncios.
+- `src/lib/` — guardado local, textos para WhatsApp y anuncios. `anuncios-config.ts`: reglas puras (IDs, frecuencia del grande, `elegirFuente`). `promos.ts`: anuncios propios ("Nuestras apps"; una app nunca se promociona a sí misma).
+- Sin IDs reales de AdMob se muestran solo los anuncios propios; con IDs reales, AdMob primero y el propio de respaldo. Chico: lista de jugadores. Grande: después de armar los equipos (cada 3 usos, como mucho uno cada 10 min).
 - `src/app/` — pantallas (mobile-first, español rioplatense).
 
 ## Reglas
