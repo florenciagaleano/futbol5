@@ -1,0 +1,26 @@
+@import 'tailwindcss';
+
+/* Paleta de Fútbol 5: verde cancha, blanco de las líneas, pechera naranja. */
+@theme {
+  --color-cancha: #15803d;
+  --color-cancha-oscuro: #14532d;
+  --color-cancha-claro: #dcfce7;
+  --color-pechera: #ea580c;
+  --color-pechera-claro: #ffedd5;
+  --color-fondo: #f6f7f2;
+  --color-tinta: #1c1917;
+  --color-debe: #be123c;
+  --color-debe-fondo: #ffe4e6;
+}
+
+html,
+body {
+  background: var(--color-fondo);
+  color: var(--color-tinta);
+}
+
+/* En Android (Capacitor) el contenido arranca debajo de la barra de estado. */
+body {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}

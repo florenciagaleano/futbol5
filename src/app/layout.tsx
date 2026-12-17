@@ -1,0 +1,26 @@
+import type { Metadata, Viewport } from 'next';
+import './globals.css';
+
+export const metadata: Metadata = {
+  title: { default: 'Fútbol 5', template: '%s · Fútbol 5' },
+  description: 'Armá equipos parejos para el partido y dividí la cancha sin vueltas.',
+  applicationName: 'Fútbol 5',
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#15803d',
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="es-AR">
+      <body className="min-h-dvh antialiased">
+        <div className="mx-auto flex min-h-dvh max-w-md flex-col px-4">
+          <main className="flex-1">{children}</main>
+        </div>
+      </body>
+    </html>
+  );
+}
