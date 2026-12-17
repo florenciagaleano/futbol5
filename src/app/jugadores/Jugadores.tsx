@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { Aviso, Boton, Pelotitas, Tarjeta, Titulo } from '@/components/ui';
 import { CLAVES, leerJugadores, MAX_JUGADORES, MAX_NOMBRE, normalizarNombre, nuevoId } from '@/lib/almacen';
@@ -150,6 +151,11 @@ export function Jugadores() {
       {ordenados.length > 0 && (
         <p className="mt-2 text-center text-xs text-stone-500">{ordenados.length} jugadores · tocá uno para editarlo</p>
       )}
+      <p className="mt-6 text-center text-xs text-stone-500">
+        <Link href="/privacidad/" className="underline">
+          Política de privacidad
+        </Link>
+      </p>
     </>
   );
 }

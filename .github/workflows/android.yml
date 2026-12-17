@@ -1,0 +1,117 @@
+name: Android
+
+# Genera el proyecto Android con Capacitor y compila:
+# - app-debug.apk: para instalar y probar en un teléfono. SIEMPRE sin IDs reales: muestra solo anuncios
+#   propios ("Nuestras apps"); no carga AdMob.
+# - app-release.aab: para Google Play. Usa los IDs reales de AdMob solo si están los secrets y
+#   NO es un PR (push a main o corrida manual). Se firma solo si están los secrets de firma.
+# IDs reales y firma: solo como secrets del repo, nunca en el código. Ver taller/brain/futbol5/publicar.md.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      version_code:
+        description: 'versionCode (entero, tiene que subir en cada subida a Play)'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      VERSION_CODE: ${{ github.event.inputs.version_code || github.run_number }}
+      ES_RELEASE: ${{ github.event_name != 'pull_request' }}
+      HAY_FIRMA: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - name: SDK de Android (compileSdk 37, lo pide Capacitor 9)
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null
+          # El nombre exacto del paquete puede variar (p. ej. android-37 o android-37.0): lo buscamos.
+          "$SDKM" --list 2>/dev/null > "$RUNNER_TEMP/sdk.txt" || true
+          PLAT=$(grep -oE 'platforms;android-37[^ |]*' "$RUNNER_TEMP/sdk.txt" | sort -u | head -1)
+          echo "Plataformas 36+ disponibles:"; grep -oE 'platforms;android-3[6-9][^ |]*' "$RUNNER_TEMP/sdk.txt" | sort -u
+          if [ -z "$PLAT" ]; then echo "No encontré la plataforma 37 en sdkmanager"; exit 1; fi
+          echo "Instalando $PLAT"
+          "$SDKM" "$PLAT"
+
+      # 1) APK de prueba: sin IDs reales de AdMob (solo anuncios propios), sin importar los secrets.
+      - name: Build web (sin IDs reales)
+        run: npm run build
+      - name: Proyecto Android (sin IDs reales)
+        run: |
+          npx cap add android
+          node scripts/android-config.ts
+          npx cap sync android
+      - name: Compilar APK de prueba
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug
+      - name: Guardar APK de prueba
+        run: mkdir -p salida && cp android/app/build/outputs/apk/debug/app-debug.apk salida/
+
+      # 2) .aab: IDs reales solo fuera de PRs y si existen los secrets (si no, solo anuncios propios y sin AdMob).
+      - name: Secrets de AdMob completos o ninguno
+        if: ${{ env.ES_RELEASE == 'true' }}
+        env:
+          A: ${{ secrets.ADMOB_APP_ID != '' }}
+          B: ${{ secrets.ADMOB_BANNER_ID != '' }}
+          I: ${{ secrets.ADMOB_INTERSTITIAL_ID != '' }}
+        run: |
+          if [ "$A$B$I" != "truetruetrue" ] && [ "$A$B$I" != "falsefalsefalse" ]; then
+            echo "Faltan secrets de AdMob: cargá los tres (ADMOB_APP_ID, ADMOB_BANNER_ID, ADMOB_INTERSTITIAL_ID) o ninguno."
+            exit 1
+          fi
+      - name: Build web para el .aab
+        if: ${{ env.ES_RELEASE == 'true' }}
+        run: npm run build
+        env:
+          NEXT_PUBLIC_ADMOB_BANNER_ID: ${{ secrets.ADMOB_BANNER_ID }}
+          NEXT_PUBLIC_ADMOB_INTERSTITIAL_ID: ${{ secrets.ADMOB_INTERSTITIAL_ID }}
+      - name: Proyecto Android para el .aab
+        if: ${{ env.ES_RELEASE == 'true' }}
+        run: |
+          node scripts/android-config.ts
+          npx cap sync android
+        env:
+          ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID }}
+      - name: Compilar .aab
+        working-directory: android
+        run: ./gradlew --no-daemon bundleRelease
+      - name: Firmar el .aab con la upload key (solo si están los secrets, nunca en PRs)
+        if: ${{ env.HAY_FIRMA == 'true' && env.ES_RELEASE == 'true' }}
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
+        run: |
+          ks="$RUNNER_TEMP/upload.jks"
+          trap 'rm -f "$ks"' EXIT
+          echo "$KEYSTORE_B64" | base64 -d > "$ks"
+          aab=android/app/build/outputs/bundle/release/app-release.aab
+          jarsigner -sigalg SHA256withRSA -digestalg SHA-256 \
+            -keystore "$ks" -storepass:env KEYSTORE_PASS -keypass:env KEY_PASS "$aab" "$KEY_ALIAS"
+          jarsigner -verify "$aab"
+      - name: Guardar .aab
+        run: cp android/app/build/outputs/bundle/release/app-release.aab salida/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: futbol5-${{ env.VERSION_CODE }}
+          path: salida/
+          retention-days: 14

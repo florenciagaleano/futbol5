@@ -23,3 +23,8 @@ App Android: Next.js estático (`output: 'export'`) + TypeScript + Tailwind + Vi
 - Si cambia qué datos se guardan o se envían (anuncios incluidos), actualizar `/privacidad` y anotarlo en pendientes.
 - `.claude/` se sincroniza desde `taller` (`npm run sync -- ../futbol5`); no se edita a mano acá.
 - Español rioplatense en la app, commits y PRs.
+
+## Android
+- `android/` no está en el repo: lo genera el workflow `Android` (`npx cap add android` + `node scripts/android-config.ts`) y sube el APK de prueba y el .aab como artifact.
+- Capacitor 9 pide Node 24, JDK 21 y SDK 37 para compilar local: en esta compu no están, por eso se compila en GitHub Actions.
+- IDs reales de AdMob y firma: solo como secrets del repo (`ADMOB_APP_ID`, `ADMOB_BANNER_ID`, `ADMOB_INTERSTITIAL_ID`, `ANDROID_UPLOAD_*`). Ver `taller/brain/futbol5/publicar.md`.

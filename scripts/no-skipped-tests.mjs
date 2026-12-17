@@ -16,7 +16,7 @@ function walk(dir, out = []) {
 }
 
 const bad = [];
-for (const file of walk('src')) {
+for (const file of [...walk('src'), ...walk('scripts')]) {
   readFileSync(file, 'utf8')
     .split('\n')
     .forEach((line, i) => {
