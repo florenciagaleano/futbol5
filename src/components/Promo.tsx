@@ -92,33 +92,37 @@ export function PromoGrande() {
         ✕ Cerrar
       </button>
       <div
-        className="relative w-full max-w-md overflow-hidden rounded-3xl bg-slate-900 bg-cover bg-center px-6 py-8 text-center text-white shadow-2xl"
+        className="relative w-full max-w-md overflow-hidden rounded-3xl bg-slate-900 bg-cover bg-center px-5 py-8 text-white shadow-2xl"
         style={{ backgroundImage: fondoPromo(promo, 0.35) }}
       >
         <span className="absolute left-4 top-4 rounded-full bg-black/80 px-3 py-1 text-sm">Nuestras apps</span>
-        {/* Ícono sin fondo ni círculo (diseño final). */}
-        <img src={promo.marca} alt="" width={96} height={96} className="mx-auto mt-8 h-24 w-24 object-contain drop-shadow" />
-        <p className="mt-4 flex flex-wrap items-center justify-center gap-3">
-          <span id="promo-nombre" className="text-4xl font-bold drop-shadow">{promo.nombre}</span>
-          {promo.gratis && <Gratis className="bg-white/90 text-base text-emerald-800" />}
-        </p>
-        <p className="mt-2 text-xl drop-shadow">{promo.textoGrande}</p>
-        <a
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={(e) => {
-            if (!armado) {
-              e.preventDefault();
-              return;
-            }
-            abrir(e, url);
-            cerrarPromoGrande();
-          }}
-          className="mt-6 inline-block rounded-full bg-amber-400 px-8 py-3 text-xl font-bold text-[#1e3a5f] active:scale-95"
-        >
-          {promo.accion}
-        </a>
+        {/* Como la maqueta: ícono suelto (sin fondo ni círculo) a la izquierda y el texto alineado a su lado. */}
+        <div className="mt-10 flex items-center gap-4">
+          <img src={promo.marca} alt="" width={80} height={80} className="h-20 w-20 shrink-0 object-contain drop-shadow" />
+          <div className="min-w-0 text-left">
+            <p className="flex flex-wrap items-center gap-2">
+              <span id="promo-nombre" className="text-3xl font-bold leading-tight drop-shadow">{promo.nombre}</span>
+              {promo.gratis && <Gratis className="bg-emerald-100 text-sm text-emerald-800" />}
+            </p>
+            <p className="mt-1 text-lg leading-snug drop-shadow">{promo.textoGrande}</p>
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => {
+                if (!armado) {
+                  e.preventDefault();
+                  return;
+                }
+                abrir(e, url);
+                cerrarPromoGrande();
+              }}
+              className="mt-4 inline-block rounded-full bg-amber-400 px-8 py-3 text-xl font-bold text-[#1e3a5f] active:scale-95"
+            >
+              {promo.accion}
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   );
