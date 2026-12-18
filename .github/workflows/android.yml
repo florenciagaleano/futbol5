@@ -57,6 +57,8 @@ jobs:
       - name: Proyecto Android (sin IDs reales)
         run: |
           npx cap add android
+          # Íconos y splash de Fulpago (generados con scripts/generar-iconos.py) en lugar de los de Capacitor.
+          cp -r assets/android/res/. android/app/src/main/res/
           node scripts/android-config.ts
           npx cap sync android
       - name: Compilar APK de prueba
@@ -112,6 +114,6 @@ jobs:
         run: cp android/app/build/outputs/bundle/release/app-release.aab salida/
       - uses: actions/upload-artifact@v4
         with:
-          name: futbol5-${{ env.VERSION_CODE }}
+          name: fulpago-${{ env.VERSION_CODE }}
           path: salida/
           retention-days: 14
