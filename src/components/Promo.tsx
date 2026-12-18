@@ -2,7 +2,7 @@
 import { Capacitor } from '@capacitor/core';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { abrirLink, cerrarPromoGrande, promoGrandeActual, suscribirAnuncios } from '@/lib/anuncios';
-import { APP_ACTUAL, linkPromo, type Promo } from '@/lib/promos';
+import { APP_ACTUAL, fondoPromo, linkPromo, type Promo } from '@/lib/promos';
 
 function abrir(e: React.MouseEvent, url: string) {
   e.preventDefault();
@@ -13,7 +13,7 @@ function Gratis({ className }: { className: string }) {
   return <span className={`rounded-full px-2 py-0.5 font-semibold ${className}`}>Gratis</span>;
 }
 
-/** Anuncio propio chico, en el lugar del banner. */
+/** Anuncio propio chico, al final de Jugadores: franja oscura (foto difuminada o liso), texto blanco, botón ámbar (diseño final, Flor 18/12). */
 export function PromoChica({ promo }: { promo: Promo }) {
   const url = linkPromo(promo, APP_ACTUAL);
   return (
@@ -22,18 +22,22 @@ export function PromoChica({ promo }: { promo: Promo }) {
       target="_blank"
       rel="noopener noreferrer"
       onClick={(e) => abrir(e, url)}
-      className="flex items-center gap-2 rounded-2xl bg-slate-50 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-slate-900 shadow-lg"
+      style={{ backgroundImage: fondoPromo(promo, 0.55) }}
+      className="flex items-center gap-3 rounded-2xl bg-slate-900 bg-cover bg-center p-3 text-white shadow-lg"
     >
+      {/* Ícono sin fondo ni círculo (diseño final). */}
       <img src={promo.marca} alt="" width={48} height={48} className="h-10 w-10 shrink-0 object-contain" />
       <span className="min-w-0 flex-1">
-        <span className="block text-xs text-slate-500">Nuestras apps</span>
-        <span className="flex items-center gap-2 text-lg font-bold leading-tight text-[#1e3a5f]">
+        <span className="flex items-center gap-2 text-lg font-bold leading-tight">
           {promo.nombre}
           {promo.gratis && <Gratis className="bg-emerald-100 text-xs text-emerald-800" />}
         </span>
-        <span className="block text-sm leading-snug text-slate-600">{promo.textoChico}</span>
+        <span className="block text-sm leading-snug text-white/85">{promo.textoChico}</span>
       </span>
-      <span className="shrink-0 whitespace-nowrap rounded-full bg-[#1e3a5f] px-3 py-2 text-sm font-bold text-white">{promo.accion}</span>
+      <span className="flex shrink-0 flex-col items-center gap-1">
+        <span className="text-[11px] text-white/70">Nuestras apps</span>
+        <span className="whitespace-nowrap rounded-full bg-amber-400 px-4 py-2 text-sm font-bold text-[#1e3a5f]">{promo.accion}</span>
+      </span>
     </a>
   );
 }
@@ -88,13 +92,12 @@ export function PromoGrande() {
         ✕ Cerrar
       </button>
       <div
-        className="relative w-full max-w-md overflow-hidden rounded-3xl bg-gradient-to-br from-[#1e3a5f] to-slate-900 bg-cover bg-center px-6 py-8 text-center text-white shadow-2xl"
-        style={promo.foto ? { backgroundImage: `url(${promo.foto})` } : undefined}
+        className="relative w-full max-w-md overflow-hidden rounded-3xl bg-slate-900 bg-cover bg-center px-6 py-8 text-center text-white shadow-2xl"
+        style={{ backgroundImage: fondoPromo(promo, 0.35) }}
       >
         <span className="absolute left-4 top-4 rounded-full bg-black/80 px-3 py-1 text-sm">Nuestras apps</span>
-        <div className="mx-auto mt-6 flex h-28 w-28 items-center justify-center rounded-full bg-white/95">
-          <img src={promo.marca} alt="" width={80} height={80} className="h-20 w-20 object-contain" />
-        </div>
+        {/* Ícono sin fondo ni círculo (diseño final). */}
+        <img src={promo.marca} alt="" width={96} height={96} className="mx-auto mt-8 h-24 w-24 object-contain drop-shadow" />
         <p className="mt-4 flex flex-wrap items-center justify-center gap-3">
           <span id="promo-nombre" className="text-4xl font-bold drop-shadow">{promo.nombre}</span>
           {promo.gratis && <Gratis className="bg-white/90 text-base text-emerald-800" />}

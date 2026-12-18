@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PROMOS, type Promo, elegirPromo, linkPromo, promosPara } from '../promos';
+import { PROMOS, type Promo, elegirPromo, fondoPromo, linkPromo, promosPara } from '../promos';
 
 const otra: Promo = { ...PROMOS[0]!, app: 'anotador', nombre: 'Fútbol 5' };
 const propia: Promo = { ...PROMOS[0]!, app: 'futbol5', nombre: 'Fútbol 5' };
@@ -153,5 +153,37 @@ describe('linkPromo: solo https', () => {
   it('rechaza links que no son https', () => {
     expect(() => linkPromo({ ...PROMOS[0]!, url: 'http://garpa-amigo.netlify.app/' }, 'futbol5')).toThrow();
     expect(() => linkPromo({ ...PROMOS[0]!, url: 'javascript:alert(1)' }, 'futbol5')).toThrow();
+  });
+});
+describe('fondoPromo', () => {
+  it('sin foto (GA-15 pendiente) no hay imagen: queda el oscuro liso', () => {
+    expect(fondoPromo({ ...PROMOS[0]!, foto: null }, 0.55)).toBeUndefined();
+  });
+  it('con foto, la oscurece con una capa negra acotada entre 0 y 1', () => {
+    const p = { ...PROMOS[0]!, foto: '/promos/x.webp' };
+    expect(fondoPromo(p, 0.55)).toBe('linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url(/promos/x.webp)');
+    expect(fondoPromo(p, 5)).toContain('rgba(0,0,0,1)');
+    expect(fondoPromo(p, -1)).toContain('rgba(0,0,0,0)');
+    expect(fondoPromo(p, Number.NaN)).toContain('rgba(0,0,0,0)');
+  });
+});
+
+describe('fondoPromo: solo fotos propias', () => {
+  it('rechaza rutas raras, externas o que arman CSS', () => {
+    const malas = [
+      '/x.webp), url(https://otro-sitio/pixel)',
+      '/promos/a.webp")',
+      '/promos/a.webp;color:red',
+      'https://otro-sitio/foto.webp',
+      'javascript:alert(1)',
+      '/promos/../secreto.webp',
+      '/promos/Foto.webp',
+      '/promos/a.png',
+      '',
+    ];
+    for (const foto of malas) expect(fondoPromo({ ...PROMOS[0]!, foto }, 0.5)).toBeUndefined();
+  });
+  it('acepta una foto propia en /promos/', () => {
+    expect(fondoPromo({ ...PROMOS[0]!, foto: '/promos/garpa-amigo-foto.webp' }, 0.5)).toContain('url(/promos/garpa-amigo-foto.webp)');
   });
 });

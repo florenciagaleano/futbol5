@@ -22,11 +22,11 @@ export interface Promo {
   url: string;
   /** Símbolo con fondo transparente (servido desde public/). */
   marca: string;
-  /** Fondo del anuncio grande, ya difuminado (servido desde public/). null: fondo de color. */
+  /** Fondo de los dos tamaños, ya difuminado (servido desde public/promos/). null: oscuro liso. */
   foto: string | null;
 }
 
-/** Solo apps que ya se pueden instalar o abrir. Anotador y Fulpago esperan ícono y foto (AN-02, F5-04). */
+/** Solo apps que ya se pueden instalar o abrir. El Anotador entra cuando se pueda instalar desde Play. */
 export const PROMOS: readonly Promo[] = [
   {
     app: 'garpa-amigo',
@@ -62,4 +62,17 @@ export function linkPromo(p: Promo, origen: AppId): string {
   u.searchParams.set('utm_source', origen);
   u.searchParams.set('utm_medium', 'promo');
   return u.toString();
+}
+
+/** Solo archivos propios en /promos/: nada de URLs externas ni caracteres que armen CSS. */
+const FOTO_VALIDA = /^\/promos\/[a-z0-9-]+\.webp$/;
+
+/**
+ * Fondo (CSS background-image) de los dos tamaños: la foto de la app, ya difuminada, con una capa negra
+ * de opacidad `oscurecer` (0 a 1). Sin foto, undefined: el componente pone un oscuro liso.
+ */
+export function fondoPromo(p: Promo, oscurecer: number): string | undefined {
+  if (!p.foto || !FOTO_VALIDA.test(p.foto)) return undefined;
+  const o = Number.isFinite(oscurecer) ? Math.min(1, Math.max(0, oscurecer)) : 0;
+  return `linear-gradient(rgba(0,0,0,${o}), rgba(0,0,0,${o})), url(${p.foto})`;
 }
