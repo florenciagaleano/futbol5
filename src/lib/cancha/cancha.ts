@@ -34,7 +34,11 @@ export interface ResultadoCancha {
   cobradoCents: Cents;
 }
 
-export const claveDeuda = (deId: PersonaId, aId: PersonaId) => `${deId}>${aId}`;
+/**
+ * Identifica un pago hecho: quién, a quién y CUÁNTO. Si después cambia el monto (se baja alguien,
+ * cambia el total), la clave vieja deja de coincidir y esa deuda vuelve a figurar como pendiente.
+ */
+export const claveDeuda = (deId: PersonaId, aId: PersonaId, cents: Cents) => `${deId}>${aId}:${cents}`;
 
 function sinRepetidos(ids: PersonaId[], label: string) {
   if (new Set(ids).size !== ids.length) {
@@ -98,7 +102,7 @@ export function calcularCancha(datos: DatosCancha): ResultadoCancha {
   const saldadas = new Set(datos.saldadas ?? []);
   const deudas: Deuda[] = minimizeTransfers([...saldo].map(([id, s]) => ({ id, saldo: s })))
     .map((t) => {
-      const clave = claveDeuda(t.deId, t.aId);
+      const clave = claveDeuda(t.deId, t.aId, t.cents);
       return { ...t, clave, saldada: saldadas.has(clave) };
     })
     .sort((a, b) => (posicion.get(a.deId) ?? 0) - (posicion.get(b.deId) ?? 0) || (a.aId < b.aId ? -1 : 1));

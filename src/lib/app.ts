@@ -6,4 +6,4 @@ export const DESARROLLADOR: string | null = null;
 export const CONTACTO: string | null = null;
 
 /** Fecha de la última actualización de /privacidad. Cambiala si cambia el texto. */
-export const PRIVACIDAD_ACTUALIZADA = '18 de diciembre de 2026';
+export const PRIVACIDAD_ACTUALIZADA = '17 de diciembre de 2026';

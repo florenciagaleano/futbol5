@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { linkWhatsApp, textoCobro, textoEquipos } from '../compartir';
-import { calcularCancha } from '../cancha/cancha';
+import { calcularCancha, claveDeuda } from '../cancha/cancha';
 import type { Armado, Jugador } from '../equipos/equipos';
 
 const j = (id: string, nombre: string, nivel: 1 | 2 | 3 | 4 | 5, arquero = false): Jugador => ({ id, nombre, nivel, arquero });
@@ -43,7 +43,7 @@ describe('textoCobro', () => {
     totalCents: 3000000,
     jugadores: ['flor', 'juan', 'ana'],
     pagos: [{ id: 'flor', cents: 3000000 }],
-    saldadas: ['juan>flor'],
+    saldadas: [claveDeuda('juan', 'flor', 1000000)],
   });
 
   it('dice cuánto pone cada uno, a quién y quién falta', () => {
@@ -60,7 +60,7 @@ describe('textoCobro', () => {
       totalCents: 3000000,
       jugadores: ['flor', 'juan', 'ana'],
       pagos: [{ id: 'flor', cents: 3000000 }],
-      saldadas: ['juan>flor', 'ana>flor'],
+      saldadas: [claveDeuda('juan', 'flor', 1000000), claveDeuda('ana', 'flor', 1000000)],
     });
     expect(textoCobro(3000000, todos, nombres)).toContain('Ya pagaron todos');
   });
