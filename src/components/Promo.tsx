@@ -1,4 +1,5 @@
 'use client';
+import { Capacitor } from '@capacitor/core';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { abrirLink, cerrarPromoGrande, promoGrandeActual, suscribirAnuncios } from '@/lib/anuncios';
 import { APP_ACTUAL, linkPromo, type Promo } from '@/lib/promos';
@@ -50,9 +51,24 @@ export function PromoGrande() {
     cerrar.current?.focus();
     const tecla = (e: KeyboardEvent) => e.key === 'Escape' && cerrarPromoGrande();
     window.addEventListener('keydown', tecla);
+    // En Android, el botón atrás cierra el anuncio (si no, navegaría por debajo del cartel).
+    // Con el cartel cerrado no hay listener y atrás vuelve a funcionar como siempre.
+    let quitarAtras: (() => void) | null = null;
+    let desmontado = false;
+    if (Capacitor.isNativePlatform()) {
+      void import('@capacitor/app')
+        .then(({ App }) => App.addListener('backButton', () => cerrarPromoGrande()))
+        .then((h) => {
+          if (desmontado) void h.remove();
+          else quitarAtras = () => void h.remove();
+        })
+        .catch(() => undefined);
+    }
     return () => {
+      desmontado = true;
       clearTimeout(t);
       window.removeEventListener('keydown', tecla);
+      quitarAtras?.();
     };
   }, [promo]);
   if (!promo) return null;
