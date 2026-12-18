@@ -62,11 +62,22 @@ describe('calcularCancha', () => {
       totalCents: pesos(60000),
       jugadores: diez,
       pagos: [{ id: 'flor', cents: pesos(60000) }],
-      saldadas: [claveDeuda('juan', 'flor'), claveDeuda('ana', 'flor'), 'clave-vieja>que-no-existe'],
+      saldadas: [claveDeuda('juan', 'flor', pesos(6000)), claveDeuda('ana', 'flor', pesos(6000)), 'clave-vieja>que-no-existe:1'],
     });
     expect(r.deudas.filter((d) => d.saldada).map((d) => d.deId).sort()).toEqual(['ana', 'juan']);
     expect(r.pendienteCents).toBe(pesos(42000));
     expect(r.cobradoCents).toBe(pesos(12000));
+  });
+
+  it('si cambia lo que pone cada uno, un pago viejo ya no cuenta como saldado', () => {
+    // Juan pagó $ 6.000 cuando eran 10. Se baja uno: ahora son $ 6.667 y a Juan le falta.
+    const pagoViejo = claveDeuda('juan', 'flor', pesos(6000));
+    const nueve = diez.filter((id) => id !== 'caro');
+    const r = calcularCancha({ totalCents: pesos(60000), jugadores: nueve, pagos: [{ id: 'flor', cents: pesos(60000) }], saldadas: [pagoViejo] });
+    const juan = r.deudas.find((d) => d.deId === 'juan')!;
+    expect(juan.cents).not.toBe(pesos(6000));
+    expect(juan.saldada).toBe(false);
+    expect(r.cobradoCents).toBe(0);
   });
 
   it('quien pagó la cancha puede no jugar', () => {
