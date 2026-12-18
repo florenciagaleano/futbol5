@@ -26,7 +26,7 @@ export interface Promo {
   foto: string | null;
 }
 
-/** Solo apps que ya se pueden instalar o abrir. Anotador y Fútbol 5 esperan ícono y foto (AN-02, F5-04). */
+/** Solo apps que ya se pueden instalar o abrir. Anotador y Fulpago esperan ícono y foto (AN-02, F5-04). */
 export const PROMOS: readonly Promo[] = [
   {
     app: 'garpa-amigo',

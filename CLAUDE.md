@@ -1,4 +1,4 @@
-# Fútbol 5
+# Fulpago (repo `futbol5`)
 
 Armar 2 equipos parejos para el partido, compartirlos por WhatsApp y dividir lo que sale la cancha.
 App Android: Next.js estático (`output: 'export'`) + TypeScript + Tailwind + Vitest, empaquetada con Capacitor + AdMob.

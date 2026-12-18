@@ -1,5 +1,5 @@
-# Fútbol 5
+# Fulpago
 
 Armá equipos parejos para el partido y dividí la cancha sin vueltas.
 
-App Android (Next.js estático + Capacitor). Nombre de trabajo: `futbol5` (el definitivo está en `taller/brain/pendientes/futbol5.md`, F5-03).
+App Android (Next.js estático + Capacitor). Repo `futbol5` (nombre de trabajo). App: **Fulpago**, ID `ar.fulpago.app`.

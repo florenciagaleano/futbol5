@@ -108,7 +108,7 @@ export function Partido() {
   if (listoJ && jugadores.length === 0) {
     return (
       <>
-        <Titulo sub="Armá equipos parejos y dividí la cancha.">Fútbol 5</Titulo>
+        <Titulo sub="Armá equipos parejos y dividí la cancha.">Fulpago</Titulo>
         <Tarjeta className="text-center">
           <p className="text-stone-700">Primero cargá a los jugadores del grupo, con su nivel.</p>
           <Link href="/jugadores/" className="mt-4 inline-block rounded-xl bg-cancha px-4 py-3 font-semibold text-white">

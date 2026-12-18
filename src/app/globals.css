@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-/* Paleta de Fútbol 5: verde cancha, blanco de las líneas, pechera naranja. */
+/* Paleta de Fulpago: verde cancha, blanco de las líneas, pechera naranja. */
 @theme {
   --color-cancha: #15803d;
   --color-cancha-oscuro: #14532d;

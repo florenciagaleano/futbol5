@@ -1,9 +1,9 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
-// appId PROVISORIO: el definitivo lo confirma Flor en F5-03 y después no se puede cambiar nunca.
+// appId confirmado por Flor (F5-03, 17/12). NUNCA cambiarlo: Play identifica la app por este ID.
 const config: CapacitorConfig = {
-  appId: 'ar.taller.futbol5',
-  appName: 'Fútbol 5',
+  appId: 'ar.fulpago.app',
+  appName: 'Fulpago',
   webDir: 'out',
   android: {
     // Sin contenido remoto: todo el sitio va dentro del APK/AAB.

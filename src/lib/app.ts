@@ -1,5 +1,5 @@
-// Nombre de trabajo. El nombre comercial se decide en F5-03 (taller/brain/pendientes/futbol5.md).
-export const APP_NAME = 'Fútbol 5';
+// Nombre elegido por Flor (F5-03, 17/12).
+export const APP_NAME = 'Fulpago';
 
 /** Responsable y mail de contacto para /privacidad. Los define Flor (F5-05); BLOQUEAN publicar en Play. */
 export const DESARROLLADOR: string | null = null;

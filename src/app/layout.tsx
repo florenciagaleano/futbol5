@@ -4,9 +4,9 @@ import { PromoGrande } from '@/components/Promo';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: { default: 'Fútbol 5', template: '%s · Fútbol 5' },
+  title: { default: 'Fulpago', template: '%s · Fulpago' },
   description: 'Armá equipos parejos para el partido y dividí la cancha sin vueltas.',
-  applicationName: 'Fútbol 5',
+  applicationName: 'Fulpago',
 };
 
 export const viewport: Viewport = {
