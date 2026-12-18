@@ -7,7 +7,7 @@ next-env.d.ts
 coverage/
 
 # Android (Capacitor): `android/` lo genera el workflow Android
-android/
+/android/
 android/app/build/
 android/build/
 android/.gradle/
