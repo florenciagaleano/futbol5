@@ -66,8 +66,9 @@ export default function Privacidad() {
       <p className="mt-2">
         Para que la app sea gratis mostramos anuncios de Google AdMob. Google puede recolectar y usar, según sus propias
         políticas, datos como el identificador de publicidad del dispositivo, la dirección IP (de la que puede inferir
-        una ubicación aproximada), información del dispositivo y del sistema, e interacciones con los anuncios. Los usa
-        para mostrar y medir anuncios, prevenir fraude y, si corresponde y lo aceptaste, personalizarlos.
+        una ubicación aproximada), información del dispositivo y del sistema, interacciones con la app y con los
+        anuncios, y datos de fallas y rendimiento de la app (por ejemplo, si se cierra sola o cuánto tarda en abrir).
+        Los usa para mostrar y medir anuncios, prevenir fraude y, si corresponde y lo aceptaste, personalizarlos.
       </p>
       <p className="mt-2">
         Podés restablecer o eliminar tu ID de publicidad, o pedir que no se usen anuncios personalizados, desde los

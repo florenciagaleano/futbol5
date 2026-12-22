@@ -6,4 +6,4 @@ export const DESARROLLADOR: string | null = 'Flor Galeano';
 export const CONTACTO: string | null = 'florgal2001@gmail.com';
 
 /** Fecha de la última actualización de /privacidad. Cambiala si cambia el texto. */
-export const PRIVACIDAD_ACTUALIZADA = '21 de diciembre de 2026';
+export const PRIVACIDAD_ACTUALIZADA = '22 de diciembre de 2026';
