@@ -2,7 +2,7 @@
   "name": "futbol5",
   "version": "0.1.0",
   "private": true,
-  "description": "Fulpago: armá equipos parejos y dividí la cancha.",
+  "description": "Fulpago: armá los equipos y dividí la cancha.",
   "author": "Flor",
   "license": "UNLICENSED",
   "type": "module",

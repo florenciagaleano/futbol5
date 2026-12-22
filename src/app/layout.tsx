@@ -5,7 +5,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: { default: 'Fulpago', template: '%s · Fulpago' },
-  description: 'Armá equipos parejos para el partido y dividí la cancha sin vueltas.',
+  description: 'Armá los equipos para el partido y dividí la cancha sin vueltas.',
   applicationName: 'Fulpago',
 };
 

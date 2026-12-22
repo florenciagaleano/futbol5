@@ -15,7 +15,7 @@ export function Nav() {
   return (
     <nav
       style={{ bottom: 'var(--alto-banner, 0px)' }}
-      className="sticky z-10 -mx-4 mt-6 grid grid-cols-3 border-t border-stone-200 bg-white/95 backdrop-blur"
+      className="sticky z-10 -mx-4 mt-6 grid grid-cols-3 border-t border-stone-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur"
       aria-label="Secciones"
     >
       {TABS.map((t) => (

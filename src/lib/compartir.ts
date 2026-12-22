@@ -1,9 +1,9 @@
-/** Textos listos para mandar por WhatsApp. Sin niveles: nadie quiere leer que es "nivel 1". */
+/** Textos listos para mandar por WhatsApp. */
 import type { ResultadoCancha } from './cancha/cancha';
 import { formatPesos, type Cents } from './cancha/plata';
 import type { Armado, Jugador } from './equipos/equipos';
 
-const linea = (j: Jugador) => `• ${j.nombre}${j.arquero ? ' 🧤' : ''}`;
+const linea = (j: Jugador) => `• ${j.nombre}`;
 
 export function textoEquipos(armado: Armado): string {
   const partes = [

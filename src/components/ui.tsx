@@ -44,13 +44,3 @@ export function Aviso({ children, tipo = 'info' }: { children: ReactNode; tipo?:
     </p>
   );
 }
-
-/** Nivel como pelotitas: ●●●○○ */
-export function Pelotitas({ nivel }: { nivel: number }) {
-  return (
-    <span className="tracking-tight text-cancha" aria-label={`nivel ${nivel} de 5`}>
-      {'●'.repeat(nivel)}
-      <span className="text-stone-300">{'●'.repeat(5 - nivel)}</span>
-    </span>
-  );
-}
