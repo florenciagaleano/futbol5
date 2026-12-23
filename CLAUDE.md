@@ -11,6 +11,8 @@ gh api repos/florenciagaleano/taller/contents/brain/apps.md -H "Accept: applicat
 ```
 Si cambiás algo de eso, actualizá `brain/apps.md` en `taller`.
 
+**Second brain (`../taller`):** al empezar, `git -C ../taller pull --ff-only`. Al terminar, anotá en `../taller/brain/` lo decidido y lo pendiente, y hacé commit, `git pull --rebase` y push en `taller` (ahí sí se puede pushear a `main`; en este repo, nunca). Si `../taller` no existe, clonalo como carpeta hermana.
+
 ## Comandos
 - `npm run dev` · `npm test` · `npm run typecheck` · `npm run build` (genera `out/`)
 - `npm run check:tests` (rechaza `.skip/.only/.todo`) · `node --test .claude/hooks/guard.test.mjs`
