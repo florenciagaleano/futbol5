@@ -3,23 +3,26 @@ import { leerCancha, leerJugadores, leerPartido, MAX_NOMBRE, nuevoId, normalizar
 
 describe('leerJugadores', () => {
   it('acepta datos válidos', () => {
-    const js = [{ id: 'a', nombre: 'Flor', nivel: 4, arquero: true }];
+    const js = [{ id: 'a', nombre: 'Flor' }];
     expect(leerJugadores(JSON.stringify(js))).toEqual(js);
+  });
+  it('lee los jugadores de versiones viejas sin el nivel ni el arquero', () => {
+    const viejo = [{ id: 'a', nombre: 'Flor', nivel: 4, arquero: true }];
+    expect(leerJugadores(JSON.stringify(viejo))).toEqual([{ id: 'a', nombre: 'Flor' }]);
   });
   it('descarta lo roto sin romper la app', () => {
     expect(leerJugadores(null)).toEqual([]);
     expect(leerJugadores('no es json')).toEqual([]);
     expect(leerJugadores('{"a":1}')).toEqual([]);
     const mezcla = [
-      { id: 'a', nombre: 'Flor', nivel: 4, arquero: false },
-      { id: 'b', nombre: '', nivel: 3, arquero: false },
-      { id: 'c', nombre: 'Juan', nivel: 9, arquero: false },
-      { id: 'd', nombre: 'Ana', nivel: 3 },
-      { id: 'a', nombre: 'Repetido', nivel: 3, arquero: false },
+      { id: 'a', nombre: 'Flor' },
+      { id: 'b', nombre: '' },
+      { id: 'c', nombre: 7 },
+      { id: 'd', nombre: 'Ana' },
+      { id: 'a', nombre: 'Repetido' },
       'basura',
     ];
     expect(leerJugadores(JSON.stringify(mezcla)).map((j) => j.id)).toEqual(['a', 'd']);
-    expect(leerJugadores(JSON.stringify(mezcla))[1]!.arquero).toBe(false);
   });
 });
 

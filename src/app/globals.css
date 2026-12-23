@@ -19,8 +19,7 @@ body {
   color: var(--color-tinta);
 }
 
-/* En Android (Capacitor) el contenido arranca debajo de la barra de estado. */
+/* En Android (Capacitor) el contenido arranca debajo de la barra de estado. La de abajo la respeta el menú (Nav). */
 body {
   padding-top: env(safe-area-inset-top);
-  padding-bottom: env(safe-area-inset-bottom);
 }

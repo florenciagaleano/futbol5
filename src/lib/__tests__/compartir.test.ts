@@ -3,29 +3,24 @@ import { linkWhatsApp, textoCobro, textoEquipos } from '../compartir';
 import { calcularCancha, claveDeuda } from '../cancha/cancha';
 import type { Armado, Jugador } from '../equipos/equipos';
 
-const j = (id: string, nombre: string, nivel: 1 | 2 | 3 | 4 | 5, arquero = false): Jugador => ({ id, nombre, nivel, arquero });
+const j = (id: string, nombre: string): Jugador => ({ id, nombre });
 
 const armado: Armado = {
-  a: [j('1', 'Flor', 4, true), j('2', 'Juan', 3)],
-  b: [j('3', 'Ana', 5), j('4', 'Tomi', 2)],
-  afuera: [j('5', 'Beto', 3)],
-  sumaA: 7,
-  sumaB: 7,
-  diferencia: 0,
+  a: [j('1', 'Flor'), j('2', 'Juan')],
+  b: [j('3', 'Ana'), j('4', 'Tomi')],
+  afuera: [j('5', 'Beto')],
   clave: 'x',
-  igualDePareja: true,
-  exacto: true,
 };
 
 describe('textoEquipos', () => {
-  it('lista los dos equipos, marca arqueros y quién espera, sin mostrar niveles', () => {
+  it('lista los dos equipos y quién espera, sin niveles ni arqueros', () => {
     const t = textoEquipos(armado);
     expect(t).toContain('Equipo 1');
-    expect(t).toContain('Flor 🧤');
+    expect(t).toContain('• Flor');
     expect(t).toContain('• Juan');
     expect(t).toContain('Equipo 2');
     expect(t).toContain('Espera: Beto');
-    expect(t).not.toMatch(/nivel/i);
+    expect(t).not.toMatch(/nivel|🧤/i);
     expect(t.indexOf('Flor')).toBeLessThan(t.indexOf('Ana'));
   });
   it('sin nadie afuera no dice "Espera"', () => {

@@ -1,6 +1,6 @@
 # Fulpago (repo `futbol5`)
 
-Armar 2 equipos parejos para el partido, compartirlos por WhatsApp y dividir lo que sale la cancha.
+Armar 2 equipos al azar para el partido, compartirlos por WhatsApp y dividir lo que sale la cancha.
 App Android: Next.js estático (`output: 'export'`) + TypeScript + Tailwind + Vitest, empaquetada con Capacitor + AdMob.
 **Sin backend**: todo se guarda en el teléfono (`localStorage`). Decisiones: `taller/brain/decisiones/0003` y `taller/brain/pendientes/futbol5.md` (F5-01/F5-02).
 
@@ -9,7 +9,7 @@ App Android: Next.js estático (`output: 'export'`) + TypeScript + Tailwind + Vi
 - `npm run check:tests` (rechaza `.skip/.only/.todo`) · `node --test .claude/hooks/guard.test.mjs`
 
 ## Dónde está cada cosa
-- `src/lib/equipos/` — algoritmo para armar equipos parejos (puro, con tests).
+- `src/lib/equipos/` — sorteo de los dos equipos (puro, con tests); sin nivel ni arqueros por decisión de Flor (18/12).
 - `src/lib/cancha/` — reparto de la cancha en centavos enteros (adaptado de Garpa Amigo `src/lib/calc/`).
 - `src/lib/` — guardado local, textos para WhatsApp y anuncios. `anuncios-config.ts`: reglas puras (IDs, frecuencia del grande, `elegirFuente`). `promos.ts`: anuncios propios ("Nuestras apps"; una app nunca se promociona a sí misma).
 - Sin IDs reales de AdMob se muestran solo los anuncios propios; con IDs reales, AdMob primero y el propio de respaldo. Chico: lista de jugadores. Grande: después de armar los equipos (cada 3 usos, como mucho uno cada 10 min).

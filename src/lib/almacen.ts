@@ -3,7 +3,7 @@
  * Todo lo que se lee se valida: si algo está roto se descarta en vez de romper la app.
  */
 import { MAX_AMOUNT_CENTS } from './cancha/plata';
-import { NIVELES, type Jugador, type ModoImpar, type Nivel } from './equipos/equipos';
+import type { Jugador, ModoImpar } from './equipos/equipos';
 
 export const CLAVES = {
   jugadores: 'f5:v1:jugadores',
@@ -63,9 +63,9 @@ export function leerJugadores(raw: string | null): Jugador[] {
   for (const x of data) {
     if (!esObjeto(x) || typeof x.id !== 'string' || typeof x.nombre !== 'string') continue;
     const nombre = normalizarNombre(x.nombre);
-    if (!nombre || vistos.has(x.id) || !NIVELES.includes(x.nivel as Nivel)) continue;
+    if (!nombre || vistos.has(x.id)) continue;
     vistos.add(x.id);
-    out.push({ id: x.id, nombre, nivel: x.nivel as Nivel, arquero: x.arquero === true });
+    out.push({ id: x.id, nombre }); // las versiones viejas guardaban también nivel y arquero: se ignoran
     if (out.length >= MAX_JUGADORES) break;
   }
   return out;

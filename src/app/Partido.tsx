@@ -18,21 +18,16 @@ function reconstruir(g: ArmadoGuardado, porId: Map<string, Jugador>): Armado | n
   const b = buscar(g.b);
   const afuera = buscar(g.afuera);
   if (a.length !== g.a.length || b.length !== g.b.length || afuera.length !== g.afuera.length) return null;
-  const sumaA = a.reduce((s, j) => s + j.nivel, 0);
-  const sumaB = b.reduce((s, j) => s + j.nivel, 0);
-  return { a, b, afuera, sumaA, sumaB, diferencia: Math.abs(sumaA - sumaB), clave: g.clave, igualDePareja: true, exacto: true };
+  return { a, b, afuera, clave: g.clave };
 }
 
-function Equipo({ titulo, color, jugadores, suma }: { titulo: string; color: string; jugadores: Jugador[]; suma: number }) {
+function Equipo({ titulo, color, jugadores }: { titulo: string; color: string; jugadores: Jugador[] }) {
   return (
     <Tarjeta className={`border-t-8 ${color}`}>
       <h3 className="whitespace-nowrap font-bold">{titulo}</h3>
-      <p className="text-xs text-stone-500">nivel {suma}</p>
       <ul className="mt-2 space-y-1">
         {jugadores.map((j) => (
-          <li key={j.id}>
-            {j.nombre} {j.arquero && <span aria-label="arquero">🧤</span>}
-          </li>
+          <li key={j.id}>{j.nombre}</li>
         ))}
       </ul>
     </Tarjeta>
@@ -44,7 +39,6 @@ export function Partido() {
   const [jugadores, , listoJ] = useGuardado(CLAVES.jugadores, leerJugadores);
   const [partido, setPartido, listoP] = useGuardado(CLAVES.partido, leerPartido);
   const [, setCancha] = useGuardado(CLAVES.cancha, leerCancha);
-  const [aviso, setAviso] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const porId = useMemo(() => new Map(jugadores.map((j) => [j.id, j])), [jugadores]);
@@ -54,7 +48,6 @@ export function Partido() {
   const impar = presentes.length % 2 === 1;
 
   function marcar(id: string, juega: boolean) {
-    setAviso(null);
     setPartido((p) => ({
       ...p,
       presentes: juega ? [...p.presentes.filter((x) => porId.has(x)), id] : p.presentes.filter((x) => x !== id && porId.has(x)),
@@ -63,7 +56,6 @@ export function Partido() {
   }
 
   function todos(juegan: boolean) {
-    setAviso(null);
     setPartido((p) => ({ ...p, presentes: juegan ? ordenados.map((j) => j.id) : [], armado: null }));
   }
 
@@ -73,11 +65,6 @@ export function Partido() {
       const r = armarEquipos(
         presentes.map((id) => porId.get(id)!),
         { impar: partido.impar, distintoDe: otra ? partido.armado?.clave : undefined },
-      );
-      setAviso(
-        otra && !r.igualDePareja
-          ? `No había otra combinación igual de pareja: esta tiene ${r.diferencia} de diferencia.`
-          : null,
       );
       setPartido((p) => ({
         ...p,
@@ -108,9 +95,9 @@ export function Partido() {
   if (listoJ && jugadores.length === 0) {
     return (
       <>
-        <Titulo sub="Armá equipos parejos y dividí la cancha.">Fulpago</Titulo>
+        <Titulo sub="Armá los equipos y dividí la cancha.">Fulpago</Titulo>
         <Tarjeta className="text-center">
-          <p className="text-stone-700">Primero cargá a los jugadores del grupo, con su nivel.</p>
+          <p className="text-stone-700">Primero cargá a los jugadores del grupo.</p>
           <Link href="/jugadores/" className="mt-4 inline-block rounded-xl bg-cancha px-4 py-3 font-semibold text-white">
             Cargar jugadores
           </Link>
@@ -121,7 +108,7 @@ export function Partido() {
 
   return (
     <>
-      <Titulo sub="Elegí quiénes juegan hoy y armamos dos equipos parejos.">Partido</Titulo>
+      <Titulo sub="Elegí quiénes juegan hoy y sorteamos los dos equipos.">Partido</Titulo>
 
       <Tarjeta>
         <div className="flex items-center justify-between">
@@ -147,9 +134,7 @@ export function Partido() {
                   checked={presentes.includes(j.id)}
                   onChange={(e) => marcar(j.id, e.target.checked)}
                 />
-                <span className="truncate">
-                  {j.nombre} {j.arquero && '🧤'}
-                </span>
+                <span className="truncate">{j.nombre}</span>
               </label>
             </li>
           ))}
@@ -192,18 +177,14 @@ export function Partido() {
       {armado && (
         <div className="mt-4 space-y-3">
           <div className="grid grid-cols-2 gap-3">
-            <Equipo titulo="🟠 Equipo 1" color="border-t-pechera" jugadores={armado.a} suma={armado.sumaA} />
-            <Equipo titulo="⚪ Equipo 2" color="border-t-stone-300" jugadores={armado.b} suma={armado.sumaB} />
+            <Equipo titulo="🟠 Equipo 1" color="border-t-pechera" jugadores={armado.a} />
+            <Equipo titulo="⚪ Equipo 2" color="border-t-stone-300" jugadores={armado.b} />
           </div>
           {armado.afuera.length > 0 && (
             <p className="text-center text-sm text-stone-600">
               ⏳ Espera: <strong>{armado.afuera.map((j) => j.nombre).join(', ')}</strong>
             </p>
           )}
-          <p className="text-center text-sm text-stone-600">
-            {armado.diferencia === 0 ? 'Quedaron re parejos.' : `Diferencia de nivel: ${armado.diferencia}.`}
-          </p>
-          {aviso && <Aviso>{aviso}</Aviso>}
           <div className="grid grid-cols-2 gap-2">
             <Boton variante="secundario" onClick={() => armar(true)}>
               🔀 Re-sortear

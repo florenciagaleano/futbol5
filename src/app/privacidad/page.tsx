@@ -34,7 +34,7 @@ export default function Privacidad() {
       <ul className="mt-2 list-disc space-y-1 pl-6">
         <li>No hace falta crear una cuenta ni dar tu nombre, mail o teléfono.</li>
         <li>
-          Los jugadores que cargás (nombre, nivel y si atajan), los equipos y lo de la cancha se guardan solo en tu
+          Los nombres de los jugadores que cargás, los equipos y lo de la cancha se guardan solo en tu
           teléfono. No los mandamos a ningún servidor.
         </li>
         <li>La app muestra anuncios de Google AdMob, que puede recolectar algunos datos del dispositivo, como se explica abajo.</li>
@@ -42,7 +42,7 @@ export default function Privacidad() {
 
       <h2 className="mt-6 text-lg font-bold">Datos que guarda la app</h2>
       <p className="mt-2">
-        Los nombres y niveles de los jugadores, quiénes juegan, los equipos armados, el monto de la cancha y quién ya
+        Los nombres de los jugadores, quiénes juegan, los equipos armados, el monto de la cancha y quién ya
         pagó quedan en el almacenamiento interno de la app, en tu teléfono. Nadie más los ve. Se borran si los borrás
         desde la app, si borrás los datos de la app desde los ajustes de Android o si la desinstalás.
       </p>
@@ -50,8 +50,7 @@ export default function Privacidad() {
       <h2 className="mt-6 text-lg font-bold">Cuando compartís</h2>
       <p className="mt-2">
         Si tocás &quot;Compartir&quot;, la app arma un texto con los equipos o con lo que pone cada uno y abre el menú
-        de compartir de tu teléfono. Vos elegís a quién mandarlo (por ejemplo, un grupo de WhatsApp). Los niveles de los
-        jugadores nunca van en ese texto.
+        de compartir de tu teléfono. Vos elegís a quién mandarlo (por ejemplo, un grupo de WhatsApp).
       </p>
 
       <h2 className="mt-6 text-lg font-bold">Anuncios de nuestras apps</h2>
