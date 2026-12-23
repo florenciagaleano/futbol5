@@ -4,6 +4,13 @@ Armar 2 equipos al azar para el partido, compartirlos por WhatsApp y dividir lo 
 App Android: Next.js estático (`output: 'export'`) + TypeScript + Tailwind + Vitest, empaquetada con Capacitor + AdMob.
 **Sin backend**: todo se guarda en el teléfono (`localStorage`). Decisiones: `taller/brain/decisiones/0003` y `taller/brain/pendientes/futbol5.md` (F5-01/F5-02).
 
+## Antes de empezar
+Leé el estado de las apps (sitios publicados, Netlify, Google Play, firma y qué falta). Puede que lo que vas a proponer ya exista:
+```bash
+gh api repos/florenciagaleano/taller/contents/brain/apps.md -H "Accept: application/vnd.github.raw"
+```
+Si cambiás algo de eso, actualizá `brain/apps.md` en `taller`.
+
 ## Comandos
 - `npm run dev` · `npm test` · `npm run typecheck` · `npm run build` (genera `out/`)
 - `npm run check:tests` (rechaza `.skip/.only/.todo`) · `node --test .claude/hooks/guard.test.mjs`
